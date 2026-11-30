@@ -1,0 +1,49 @@
+# Offensive Security – Introduction
+
+**Platform:** TryHackMe  
+**Module:** Introduction to Offensive Security  
+**Lab:** FakeBank  
+**Topic:** Think Like a Hacker
+
+## 1. Objective
+
+Understand how offensive security professionals identify weaknesses in web applications by thinking like an attacker.
+
+## 2. Tools Used
+
+- Kali Linux
+- Terminal
+- DIRB – Web Directory Enumeration
+
+## 3. Practical Activity
+
+Performed directory enumeration against a simulated FakeBank web application.
+
+Command used:
+
+```bash
+dirb http://fakebank.thm
+```
+
+## 4. Findings
+
+- Discovered hidden directories and website endpoints.
+- Identified accessible application resources.
+- Found an exposed administrative bank transfer endpoint.
+- Explored the potential security implications of insufficient access controls.
+
+## 5. Security Concepts Learned
+
+- Directory Enumeration
+- Web Application Reconnaissance
+- Hidden Endpoint Discovery
+- Broken Access Control
+- Authentication vs Authorization
+
+## 6. Key Takeaway
+
+Discovering hidden endpoints can reveal potentially sensitive application functionality. Administrative operations must be protected through proper authentication and server-side authorization.
+
+**Lab Environment:** Authorized TryHackMe simulated environment.
+
+**Status:** Completed – Introduction to Offensive Security.

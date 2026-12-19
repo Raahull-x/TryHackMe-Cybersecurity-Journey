@@ -1,0 +1,287 @@
+# OSINT & AI-Assisted Phishing Investigation
+
+**Platform:** TryHackMe  
+**Category:** Cybersecurity / Security Operations  
+**Project Type:** Practical Lab Investigation  
+**Focus:** OSINT, Social Engineering, AI-Generated Phishing, LLMs and Email Threat Analysis  
+**Status:** Completed
+
+---
+
+## 1. Project Overview
+
+This practical exercise explores how attackers use Open-Source Intelligence (OSINT) and Artificial Intelligence to create convincing phishing campaigns.
+
+The investigation focuses on understanding how publicly available information can be collected and misused to target individuals and organizations.
+
+It also explores how Large Language Models (LLMs) can automate email generation and how AI-assisted investigation tools can help analyze suspicious emails.
+
+The objective is to understand both the attacker's methodology and the defender's investigation process.
+
+## 2. Understanding OSINT (Open-Source Intelligence)
+
+OSINT stands for Open-Source Intelligence.
+
+It is the process of collecting, analyzing, and interpreting information from publicly available sources to generate useful intelligence.
+
+### Common OSINT Sources
+
+- Official company websites.
+- Public email addresses.
+- Social media platforms.
+- Public notice boards.
+- Town hall announcements and event information.
+- Publicly accessible documents.
+- Domain and DNS information.
+- Search engines.
+
+### Why Is OSINT Important?
+
+Attackers can use publicly available information to understand an organization's structure and identify potential targets.
+
+For example:
+- Employee names and job roles.
+- Organizational email addresses.
+- Public announcements.
+- Company events.
+- Business relationships.
+- Publicly exposed files.
+
+This information can help attackers create highly personalized phishing emails.
+
+## 3. Practical Investigation – Phishing Campaign
+
+### Scenario
+
+A phishing campaign was conducted in which users received an email offering a fake gift or reward.
+
+The email appeared convincing enough to fool multiple users.
+
+The objective was to investigate how the attacker gathered information about the organization and used it to create a targeted phishing campaign.
+
+### Investigation Activities
+
+1. Investigated publicly available information on the organization's website.
+2. Reviewed email-related information and public announcements.
+3. Examined notice boards and town hall event information.
+4. Identified how publicly available organizational details could be used for social engineering.
+5. Discovered an accessible `secret.txt` file within the authorized lab environment.
+6. Analyzed how publicly exposed information could support a phishing campaign.
+
+### Key Finding
+
+Information published publicly for legitimate purposes can unintentionally help attackers create convincing phishing messages.
+
+This demonstrates the importance of reviewing publicly exposed organizational information.
+
+## 4. How Attackers Use AI and LLMs for Phishing
+
+LLM stands for Large Language Model.
+
+An LLM is an AI model trained on large amounts of text data to understand and generate human-like language.
+
+Examples include:
+- GPT
+- Gemini
+- Claude
+
+### How Attackers Can Misuse LLMs
+
+LLMs can be misused to:
+- Generate hundreds of phishing emails.
+- Personalize messages using OSINT information.
+- Improve grammar and spelling.
+- Generate convincing business communication.
+- Automate repetitive email generation.
+- Create different variations of phishing messages.
+
+Combining OSINT with AI can make phishing campaigns more convincing and scalable.
+
+## 5. Understanding Next-Token Prediction
+
+Next-token prediction is a fundamental mechanism used by many modern LLMs.
+
+The model predicts the next token based on the context provided by previous tokens.
+
+A token can represent a complete word, part of a word, or punctuation.
+
+### Example
+
+Input:
+
+`Cybersecurity is important because`
+
+Possible next token:
+
+`it`
+
+The model then uses the updated context to predict additional tokens.
+
+This process continues until the response is generated.
+
+### Basic Workflow
+
+1. User provides input.
+2. Input is converted into tokens.
+3. The model processes the context.
+4. The model calculates probabilities for possible next tokens.
+5. A token is selected.
+6. The process repeats until generation is complete.
+
+## 6. Transformer Architecture
+
+Modern LLMs commonly use Transformer architecture.
+
+The Transformer architecture helps models understand relationships between different tokens and their context.
+
+Important concepts:
+- Tokenization.
+- Embeddings.
+- Attention mechanisms.
+- Self-attention.
+- Neural network layers.
+- Model parameters.
+
+Attention mechanisms help the model determine which parts of the input are relevant when generating the next token.
+
+## 7. AI Hallucinations
+
+AI hallucination occurs when an AI model generates information that sounds convincing but is factually incorrect or unsupported.
+
+### Cybersecurity Examples
+
+- Generating an incorrect IP reputation result.
+- Providing a fictional malicious domain.
+- Misidentifying a legitimate URL as malicious.
+- Producing inaccurate threat intelligence.
+- Suggesting incorrect security remediation steps.
+
+**Important:** AI-generated findings must be verified using reliable sources and investigation evidence.
+
+## 8. AI-Assisted Phishing Investigation
+
+During the practical exercise, I explored an AI-based investigation and detection workflow using a tool referred to as AIDE.
+
+The objective was to analyze suspicious email content and identify potential phishing indicators.
+
+### Investigation Workflow
+
+1. Provide the suspicious email for analysis.
+2. Examine the sender and email content.
+3. Identify suspicious language and phishing indicators.
+4. Extract potentially suspicious URLs.
+5. Investigate suspicious domains.
+6. Review domain and IP reputation.
+7. Identify possible phishing techniques.
+8. Evaluate the findings before reaching a conclusion.
+
+### Common Phishing Indicators
+
+| Indicator | Description |
+|---|---|
+| Typosquatting | Using lookalike domain names |
+| Email Spoofing | Forging sender identity |
+| Suspicious URLs | Links leading to potentially malicious websites |
+| Urgency | Pressuring users to act immediately |
+| Fake Rewards | Offering unexpected gifts or prizes |
+| Credential Requests | Asking users for passwords or sensitive information |
+| Impersonation | Pretending to represent a trusted organization |
+
+## 9. Domain, DNS and IP Reputation Investigation
+
+### Domain Reputation
+
+Helps investigate whether a domain has been associated with suspicious or malicious activity.
+
+### IP Reputation
+
+Helps determine whether an IP address has been reported for malicious activity, spam, or other suspicious behavior.
+
+### DNS Investigation
+
+DNS investigation provides information about domain records and related network infrastructure.
+
+These checks provide useful context during phishing investigations.
+
+However, reputation results alone cannot conclusively prove that a domain or IP address is malicious.
+
+## 10. SOC Analyst Investigation Perspective
+
+A SOC Analyst should approach suspicious emails systematically.
+
+### Suggested Investigation Process
+
+**Step 1 – Email Analysis**
+- Identify the sender address.
+- Review the subject and message content.
+- Look for suspicious requests and urgency.
+
+**Step 2 – Header Analysis**
+- Review email headers.
+- Examine sender authentication results such as SPF, DKIM and DMARC.
+- Investigate suspicious sending infrastructure.
+
+**Step 3 – URL Investigation**
+- Extract URLs from the email.
+- Examine the actual destination domain.
+- Identify possible typosquatting and impersonation.
+
+**Step 4 – Threat Intelligence**
+- Investigate domain reputation.
+- Review IP reputation.
+- Check relevant DNS records.
+- Correlate available indicators.
+
+**Step 5 – AI-Assisted Analysis**
+- Use approved AI tools to summarize suspicious content.
+- Identify possible phishing indicators.
+- Extract potential IOCs.
+- Verify AI-generated findings independently.
+
+**Step 6 – Incident Documentation**
+- Record the suspicious email details.
+- Document investigation findings.
+- Assess potential impact.
+- Escalate confirmed or suspected incidents according to organizational procedures.
+
+## 11. Cybersecurity Concepts Learned
+
+| Concept | Practical Importance |
+|---|---|
+| OSINT | External information gathering |
+| Social Engineering | Understanding human-targeted attacks |
+| Phishing | Identifying fraudulent communications |
+| LLMs | Understanding AI-generated content |
+| Next-Token Prediction | Understanding how LLMs generate text |
+| Transformer Architecture | Understanding modern language models |
+| AI Hallucination | Validating AI-generated information |
+| Typosquatting | Detecting lookalike domains |
+| Domain Reputation | Investigating suspicious domains |
+| IP Reputation | Investigating suspicious IP addresses |
+| IOC Extraction | Collecting indicators for threat intelligence |
+
+## 12. Defensive Recommendations
+
+Organizations can reduce phishing risks through:
+
+- Employee security awareness training.
+- Multi-Factor Authentication (MFA).
+- Email authentication using SPF, DKIM and DMARC.
+- Secure email gateways.
+- URL and domain reputation monitoring.
+- Reviewing publicly exposed organizational information.
+- Regular phishing simulations.
+- Incident response procedures.
+- Human verification of AI-assisted investigation results.
+
+## 13. Key Takeaways
+
+This exercise helped me understand how attackers can combine publicly available information with AI-generated content to conduct convincing phishing campaigns.
+
+I also learned how AI-assisted tools can support suspicious email investigation through content analysis, URL extraction, and domain and IP reputation checks.
+
+From a SOC perspective, the important lesson is that phishing investigation requires more than simply identifying suspicious email content. It involves examining the sender, headers, URLs, domains, infrastructure, and available threat intelligence.
+
+**Learning Outcome:** Understanding OSINT-based reconnaissance, AI-assisted phishing techniques, and the fundamentals of email threat investigation.
+
+**Lab Environment:** Authorized TryHackMe environment.

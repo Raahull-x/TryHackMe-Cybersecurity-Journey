@@ -1,0 +1,363 @@
+Wireshark – Network Traffic and Packet Analysis
+
+1. Introduction
+
+Wireshark is an open-source network protocol analyzer used to capture, inspect, filter, and analyse network traffic.
+
+It allows security analysts and network administrators to understand how devices communicate over a network.
+
+During this practical exercise, I learned how to inspect packets, identify source and destination IP addresses, analyse communication protocols, investigate TCP streams, follow HTTP conversations, and examine authentication-related traffic.
+
+2. What is a Network Packet?
+
+A network packet is a formatted unit of data transmitted across a network.
+
+When a device sends information over a network, the data is generally divided into smaller units so it can be transmitted efficiently.
+
+For example:
+
+A user sends a large file to another computer.
+
+The original data is divided into smaller segments or chunks.
+
+Each segment is encapsulated into network packets.
+
+Packets travel through the network.
+
+The receiving device processes and reassembles the data.
+
+The destination application receives the reconstructed information.
+
+Why is data divided into packets?
+
+Efficient network transmission.
+
+Better use of available bandwidth.
+
+Easier routing across different networks.
+
+Retransmission of missing data when supported by the transport protocol.
+
+Better handling of network congestion.
+
+Important distinction:
+
+TCP provides ordered, reliable delivery through segments and sequence numbers. IP carries packets between hosts. Applications receive the reconstructed data through the networking stack.
+
+3. Understanding Wireshark Packet Information
+
+The packet list provides several important fields.
+
+Field
+
+Description
+
+No.
+
+Packet number in the capture.
+
+Time
+
+Timestamp when the packet was captured.
+
+Source
+
+Originating IP address.
+
+Destination
+
+Receiving IP address.
+
+Protocol
+
+Protocol identified by Wireshark.
+
+Length
+
+Packet/frame length in bytes.
+
+Info
+
+Brief description of packet activity.
+
+Important investigation details
+
+Source IP: Identifies the IP address from which the packet originated.
+
+Destination IP: Identifies the IP address to which the packet is being sent.
+
+Timestamp: Helps establish when communication occurred and correlate events.
+
+Protocol: Identifies the protocol involved, such as TCP, UDP, DNS, HTTP, or TLS.
+
+User-Agent: Can identify the browser, application, or client software making an HTTP request.
+
+HTTP Host: Identifies the hostname requested by the client.
+
+4. Understanding TCP
+
+TCP stands for Transmission Control Protocol.
+
+It provides reliable, connection-oriented communication.
+
+Important TCP concepts:
+
+Three-way handshake.
+
+Sequence numbers.
+
+Acknowledgement numbers.
+
+Retransmission.
+
+Flow control.
+
+Connection termination.
+
+TCP three-way handshake
+
+SYN – Client requests a connection.
+
+SYN-ACK – Server acknowledges the request.
+
+ACK – Client confirms the connection.
+
+After the handshake, data can be exchanged.
+
+5. Follow TCP Stream
+
+The Follow TCP Stream feature reconstructs the TCP conversation between communicating endpoints.
+
+Instead of examining individual packets separately, the analyst can view the data exchanged in the selected TCP conversation.
+
+Procedure:
+
+Open a packet capture in Wireshark.
+
+Select a TCP packet.
+
+Right-click the packet.
+
+Select Follow.
+
+Select TCP Stream.
+
+Examine the reconstructed conversation.
+
+Why use it?
+
+Understand client-server communication.
+
+Inspect application data carried over TCP.
+
+Investigate suspicious conversations.
+
+Examine request and response patterns.
+
+Note: TCP stream reconstruction does not decrypt encrypted traffic.
+
+6. Follow HTTP Stream
+
+HTTP is an application-layer protocol used for communication between clients and web servers.
+
+Follow HTTP conversations to investigate:
+
+HTTP requests.
+
+HTTP responses.
+
+Requested URLs and resources.
+
+Headers.
+
+Browser information.
+
+Server responses.
+
+Visible authentication-related information.
+
+Procedure:
+
+Apply the HTTP display filter.
+
+Select a relevant HTTP packet.
+
+Right-click.
+
+Select Follow → HTTP Stream.
+
+Examine the request and response data.
+
+HTTP information to investigate
+
+HTTP Request:
+
+Request method.
+
+Host.
+
+URI/path.
+
+User-Agent.
+
+Cookies.
+
+Authentication headers, if present.
+
+HTTP Response:
+
+Status code.
+
+Response headers.
+
+Content type.
+
+Server information.
+
+Returned webpage content.
+
+Webpage title investigation
+
+When the HTTP response contains HTML, examine the response body in the reconstructed stream.
+
+Look for the HTML title element:
+
+<title>Example Webpage</title>
+
+This helps identify the webpage content associated with the HTTP request.
+
+7. Authentication Traffic Investigation
+
+Authentication-related information may be visible in unencrypted HTTP traffic.
+
+Important HTTP headers and fields:
+
+Authorization
+
+Proxy-Authorization
+
+Cookie
+
+Set-Cookie
+
+WWW-Authenticate
+
+These can help an analyst understand how authentication is performed.
+
+Security warning: Do not expose, reuse, or publish real passwords, session cookies, tokens, or credentials discovered in packet captures.
+
+HTTPS encrypts application data in transit. Wireshark normally cannot read HTTPS credentials or page contents directly without authorised decryption.
+
+8. Understanding Wireshark Colour Coding
+
+Wireshark uses packet colouring rules to make different types of network traffic easier to recognise.
+
+Colouring is useful for quickly identifying traffic patterns.
+
+Examples of commonly configured colouring rules:
+
+TCP traffic.
+
+UDP traffic.
+
+DNS requests.
+
+HTTP requests.
+
+Errors and retransmissions.
+
+Suspicious or unusual traffic.
+
+The actual colours depend on the active colouring rules and user preferences.
+
+To view or customise colouring rules:
+
+View → Coloring Rules.
+
+9. Saving and Exporting Packet Captures
+
+Wireshark supports saving packet captures for later investigation.
+
+Save a capture:
+
+Open Wireshark.
+
+Capture or open network traffic.
+
+Select File → Save As.
+
+Choose the destination.
+
+Save as .pcapng or .pcap.
+
+Export selected packets:
+
+Apply the required display filter.
+
+Select File → Export Specified Packets.
+
+Choose the packet selection.
+
+Save the filtered capture.
+
+Why save packet captures?
+
+Preserve investigation evidence.
+
+Revisit network activity.
+
+Share authorised lab evidence.
+
+Compare suspicious and normal traffic.
+
+Document investigation findings.
+
+10. Practical Investigation Workflow
+
+Start or open a packet capture.
+
+Identify the source and destination IP addresses.
+
+Examine packet timestamps.
+
+Identify the communication protocol.
+
+Apply suitable display filters.
+
+Investigate TCP conversations.
+
+Follow HTTP streams where available.
+
+Examine request and response headers.
+
+Identify the User-Agent and requested webpage information.
+
+Investigate authentication-related headers.
+
+Save the capture and document the findings.
+
+11. Learning Outcomes
+
+Through this exercise, I developed practical knowledge of:
+
+Network packet fundamentals.
+
+IP address investigation.
+
+TCP communication.
+
+HTTP request and response analysis.
+
+TCP stream reconstruction.
+
+HTTP stream inspection.
+
+Authentication traffic investigation.
+
+Wireshark display filters.
+
+Packet colouring rules.
+
+Packet capture and export.
+
+Project context: Educational packet analysis conducted in an authorised TryHackMe training environment.
